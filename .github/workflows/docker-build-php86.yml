@@ -10,8 +10,9 @@ on:
       - ".github/scripts/php-release.sh"
   workflow_dispatch:
   schedule:
-    # Läuft jeden Tag um 02:00 Uhr UTC automatisch
-    - cron: '0 2 * * *'
+    # Prüft zweimal täglich (07:17 und 19:17 UTC) – krumme Minute, weil GitHub Läufe zur vollen
+    # Stunde oft stark verzögert; das offizielle PHP-Image wird meist früh morgens UTC aktualisiert
+    - cron: '17 7,19 * * *'
 
 jobs:
   build:

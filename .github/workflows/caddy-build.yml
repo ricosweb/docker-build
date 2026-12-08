@@ -8,9 +8,9 @@ on:
       - ".github/workflows/caddy-build.yml"
   workflow_dispatch:
   schedule:
-    # Täglich 02:30 UTC: nur bauen, wenn das Caddy-Basis-Image neuer ist
-    # oder es eine neue Version des Cloudflare-Moduls gibt
-    - cron: '30 2 * * *'
+    # Zweimal täglich (07:47 und 19:47 UTC, versetzt zum PHP-Build): nur bauen, wenn das
+    # Caddy-Basis-Image neuer ist oder es eine neue Version des Cloudflare-Moduls gibt
+    - cron: '47 7,19 * * *'
 
 env:
   IMAGE: ghcr.io/ricosweb/caddy-cloudflare
