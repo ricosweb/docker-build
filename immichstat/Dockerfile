@@ -4,6 +4,7 @@
 # die zur Laufzeit unnötigen Paketmanager (npm, corepack, yarn, pnpm) entfernt – sie brachten
 # die meisten CVE-Funde (tar, cross-spawn, brace-expansion) mit. Läuft als Benutzer „node“.
 # Build-Kontext ist der Quellcode von ImmichStat (Workflow checkt ihn nach ./upstream aus).
+# Korrekturen am Code liegen als kleine Node-Skripte in immichstat/patches/.
 
 FROM node:22-alpine AS builder
 WORKDIR /app
@@ -11,6 +12,8 @@ RUN corepack enable && corepack prepare pnpm@10 --activate
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
+# Eigene Korrekturen (immichstat/patches/*.mjs, vom Workflow nach .ricosweb-patches/ kopiert)
+RUN for f in .ricosweb-patches/*.mjs; do [ -e "$f" ] && node "$f"; done; true
 RUN pnpm run build && pnpm prune --prod
 
 FROM node:22-alpine

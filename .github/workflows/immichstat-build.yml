@@ -31,6 +31,10 @@ jobs:
           repository: ${{ env.UPSTREAM }}
           path: upstream
 
+      # Eigene Korrekturen in den Build-Kontext legen (werden im Dockerfile ausgeführt)
+      - name: Patches bereitlegen
+        run: cp -r immichstat/patches upstream/.ricosweb-patches
+
       # Prüft, ob node:22-alpine neuer ist als unser Image auf GHCR
       - name: Base Image Update prüfen
         id: check

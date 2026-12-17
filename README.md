@@ -130,7 +130,7 @@ PHP 8.6 gibt es (noch) nicht für arm/v7, weil das offizielle Basis-Image diese 
 
 [ImmichStat](https://github.com/friendlyFriend4000/ImmichStat) (Statistiken für Immich), aus dem Quellcode gebaut. Das offizielle Image `friendlyfriend/immichstat` wird selten neu gebaut; im Dezember 2026 zeigte ein Trivy-Scan über 200 behebbare CVEs, die meisten in veralteten Alpine-Paketen (`libssl3`, `libcrypto3`) und in npm/corepack (`tar`, `cross-spawn`, `brace-expansion`).
 
-**Aufbau** ([`immichstat/Dockerfile`](immichstat/Dockerfile)): wie das Original (pnpm-Build, nur Produktions-Abhängigkeiten), aber auf aktuellem `node:22-alpine`, mit `apk upgrade`, **ohne** die zur Laufzeit unnötigen Paketmanager (npm, corepack, yarn, pnpm) und als Benutzer `node` statt root. Neu gebaut wird, wenn `node:22-alpine` neuer ist oder es neuen ImmichStat-Code gibt.
+**Aufbau** ([`immichstat/Dockerfile`](immichstat/Dockerfile)): wie das Original (pnpm-Build, nur Produktions-Abhängigkeiten), aber auf aktuellem `node:22-alpine`, mit `apk upgrade`, **ohne** die zur Laufzeit unnötigen Paketmanager (npm, corepack, yarn, pnpm) und als Benutzer `node` statt root. Kleine Korrekturen am Code liegen als Node-Skripte in [`immichstat/patches/`](immichstat/patches/) – derzeit: Videodauer für Immich v3 (`asset.duration` ist jetzt eine Zahl in Millisekunden statt `HH:MM:SS`). Neu gebaut wird, wenn `node:22-alpine` neuer ist oder es neuen ImmichStat-Code gibt.
 
 Benutzung: statt `friendlyfriend/immichstat:latest` einfach `ghcr.io/ricosweb/immichstat:latest`, Umgebungsvariablen wie im Original (`IMMICH_URL`, `IMMICH_API_KEY`, `DATABASE_URL`).
 
